@@ -1,32 +1,41 @@
-<!doctype html>
-<html lang="en">
+<?php
+require_once __DIR__ . '/includes/db.php';
+$giftCards = getGiftCards($pdo);
 
-<head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Gift Cards</title>
-	<link rel="stylesheet" href="css/styles.css">
-</head>
+require_once __DIR__ . '/includes/header.php';
+require_once __DIR__ . '/includes/nav.php';
+?>
 
-<body>
+    <h1>GIFT CARDS</h1>
 
-	<h1>GIFT CARDS</h1>
+    <main class="gift-card-list">
+        <button type="button" onclick="window.location.href='card-add.php'">Add New Card</button>
 
-	<main class="gift-card-list">
+        <?php if ($giftCards === []): ?>
+            <p>No gift cards are available.</p>
+        <?php else: ?>
+            <?php foreach ($giftCards as $giftCard): ?>
+                <?php
+                $cardId = (int) $giftCard['card_id'];
+                $cardName = (string) $giftCard['card_name'];
+                $detailsUrl = 'card-details.php?id=' . $cardId;
+                ?>
+                <article class="gift-card">
+                    <a href="<?= htmlspecialchars($detailsUrl, ENT_QUOTES, 'UTF-8') ?>">
+                        <img src="images/Gift Card.jpg"
+                             alt="<?= htmlspecialchars($cardName, ENT_QUOTES, 'UTF-8') ?>">
+                    </a>
+                    <div class="gift-card-details">
+                        <h2>
+                            <a href="<?= htmlspecialchars($detailsUrl, ENT_QUOTES, 'UTF-8') ?>">
+                                <?= htmlspecialchars($cardName, ENT_QUOTES, 'UTF-8') ?>
+                            </a>
+                        </h2>
+                        <p>Points required: <?= number_format((int) $giftCard['points_required']) ?> points</p>
+                    </div>
+                </article>
+            <?php endforeach; ?>
+        <?php endif; ?>
+    </main>
 
-        <button  onclick="window.location.href='card-add.php'">Add New Card</button>
-
-		<article class="gift-card">
-			<a href="card-details.php">
-				<img src="images/Gift Card.jpg" alt="Gift Card">
-			</a>
-			<div class="gift-card-details">
-				<h2>Home Depot Giftcard</h2>
-				<p>Points required: 20,000 points</p>
-			</div>
-		</article>
-	</main>
-
-</body>
-
-</html>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>

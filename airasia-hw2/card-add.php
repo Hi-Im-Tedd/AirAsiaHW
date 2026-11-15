@@ -1,18 +1,11 @@
-<!doctype html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Add Gift Card</title>
-    <link rel="stylesheet" href="css/styles.css">
-</head>
-
-<body>
+<?php
+require_once 'includes/header.php';
+require_once 'includes/nav.php';
+?>
 
     <h1>ADD GIFT CARD</h1>
 
-    <form>
+    <form action="card-list.php" method="post">
 
         <label for="card-name">Card Name</label>
         <input type="text" id="card-name" name="card-name" required>
@@ -26,9 +19,7 @@
         <label for="points-required">Points Required</label>
         <input type="number" id="points-required" name="points-required" required>
 
-        <button type="submit" onclick="window.location.href='card-list.php'">Add Card</button>
+        <button type="submit">Add Card</button>
 
 
-</body>
-
-</html>
+<?php require_once 'includes/footer.php'; ?>
