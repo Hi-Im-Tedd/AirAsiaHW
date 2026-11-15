@@ -76,3 +76,14 @@ function updateGiftCard(
 
     return $statement->rowCount() > 0;
 }
+
+function deleteGiftCard(PDO $pdo, int $cardId): bool
+{
+    $statement = $pdo->prepare(
+        'DELETE FROM giftcard
+         WHERE card_id = :card_id'
+    );
+    $statement->execute(['card_id' => $cardId]);
+
+    return $statement->rowCount() > 0;
+}

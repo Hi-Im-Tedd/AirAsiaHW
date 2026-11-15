@@ -18,7 +18,7 @@ require_once __DIR__ . '/includes/nav.php';
                 <?php
                 $cardId = (int) $giftCard['card_id'];
                 $cardName = (string) $giftCard['card_name'];
-                $detailsUrl = 'card-details.php?id=' . $cardId;
+                $detailsUrl = 'card-details.php?card_id=' . $cardId;
                 ?>
                 <article class="gift-card">
                     <a href="<?= htmlspecialchars($detailsUrl, ENT_QUOTES, 'UTF-8') ?>">
