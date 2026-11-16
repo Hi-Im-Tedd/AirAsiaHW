@@ -1,11 +1,11 @@
 <?php
 require_once __DIR__ . '/includes/db.php';
 
-$cardId = filter_input(INPUT_GET, 'card_id', FILTER_VALIDATE_INT, [
+$cardId = $cardId ?? filter_input(INPUT_GET, 'card_id', FILTER_VALIDATE_INT, [
     'options' => ['min_range' => 1],
 ]);
-$errors = [];
-$updated = false;
+$errors = $errors ?? [];
+$updated = $updated ?? (($_GET['updated'] ?? '') === '1');
 $giftCard = null;
 
 if ($cardId === false || $cardId === null) {
@@ -17,50 +17,10 @@ if ($cardId === false || $cardId === null) {
     }
 }
 
-$cardName = (string) ($giftCard['card_name'] ?? '');
-$cardType = (string) ($giftCard['card_type'] ?? '');
-$cardValue = (string) ($giftCard['card_value'] ?? '');
-$pointsRequired = (string) ($giftCard['points_required'] ?? '');
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && $giftCard !== null) {
-    $cardName = is_string($_POST['card-name'] ?? null) ? trim($_POST['card-name']) : '';
-    $cardType = is_string($_POST['card-type'] ?? null) ? $_POST['card-type'] : '';
-    $cardValue = is_string($_POST['card-value'] ?? null) ? trim($_POST['card-value']) : '';
-    $pointsRequired = is_string($_POST['points-required'] ?? null)
-        ? trim($_POST['points-required'])
-        : '';
-
-    if ($cardName === '') {
-        $errors['card-name'] = 'Enter a card name.';
-    }
-
-    if (!in_array($cardType, ['E-Gift Card', 'Physical Card'], true)) {
-        $errors['card-type'] = 'Choose either E-Gift Card or Physical Card.';
-    }
-
-    if (
-        !preg_match('/^(?:\d+(?:\.\d{1,2})?|\.\d{1,2})$/', $cardValue)
-        || !is_finite((float) $cardValue)
-        || (float) $cardValue <= 0
-    ) {
-        $errors['card-value'] = 'Enter a card value greater than zero with no more than two decimal places.';
-    }
-
-    $points = filter_var($pointsRequired, FILTER_VALIDATE_INT);
-    if ($points === false || $points < 0) {
-        $errors['points-required'] = 'Enter a whole number of points that is zero or greater.';
-    }
-
-    if ($errors === []) {
-        updateGiftCard($pdo, $cardId, $cardName, $cardType, (float) $cardValue, $points);
-        $giftCard = getGiftCard($pdo, $cardId);
-        $cardName = (string) $giftCard['card_name'];
-        $cardType = (string) $giftCard['card_type'];
-        $cardValue = (string) $giftCard['card_value'];
-        $pointsRequired = (string) $giftCard['points_required'];
-        $updated = true;
-    }
-}
+$cardName = $cardName ?? (string) ($giftCard['card_name'] ?? '');
+$cardType = $cardType ?? (string) ($giftCard['card_type'] ?? '');
+$cardValue = $cardValue ?? (string) ($giftCard['card_value'] ?? '');
+$pointsRequired = $pointsRequired ?? (string) ($giftCard['points_required'] ?? '');
 
 require_once __DIR__ . '/includes/header.php';
 require_once __DIR__ . '/includes/nav.php';
@@ -98,10 +58,12 @@ require_once __DIR__ . '/includes/nav.php';
             </div>
         <?php endif; ?>
 
-        <form action="card-update.php?card_id=<?= (int) $cardId ?>" method="post">
+        <form action="includes/validation.php" method="post">
+            <input type="hidden" name="form" value="update">
+            <input type="hidden" name="card-id" value="<?= (int) $cardId ?>">
             <label for="card-name">Card Name</label>
             <input type="text" id="card-name" name="card-name"
-                   value="<?= htmlspecialchars($cardName, ENT_QUOTES, 'UTF-8') ?>" required>
+                   maxlength="100" value="<?= htmlspecialchars($cardName, ENT_QUOTES, 'UTF-8') ?>" required>
             <?php if (isset($errors['card-name'])): ?>
                 <p><?= htmlspecialchars($errors['card-name'], ENT_QUOTES, 'UTF-8') ?></p>
             <?php endif; ?>
