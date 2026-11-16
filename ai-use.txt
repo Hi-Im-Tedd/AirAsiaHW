@@ -1,14 +1,29 @@
-The AI tool used for this assignment is the built in copilot tool within GitHub Codespace
+AirAsia HW 3 AI Use
 
-AI Prompts used
+The AI tool used for this assignment was the Copilot AI that is built in the GitHub. It uses GPT-6 Luna.
 
-1) erate HTML code for form that can be used to collect login information. Include username and password fields and a login button. The login button must direct the user to card-list.php.
-2) erate code that lists information about a giftcard. The information will include the Gift Card.jpg image, text for card name and points required.
-3) erate code that will use description list to provide details about a giftcard. The decription must include the Gift Card.jpg image, card name, card description, card type, card value in dollars and the points required. Place card image at the top of the page in the center. Center the card name below the image. Below card name place the card description. Under the card description place the remaining information.
+Prompts used
 
-AI supported the work by providing a platoform to further build from. Understanding the business requirements and wireframe layout made it easy to provide detailed prompts so that AI could return meaningful output.
-Understanding the structures needed for the HTML code was crutial in offering human oversight so that code could be edited to more closely meet design needs.
-AI also helped with editing the provided CSS sheet to add new classes to cover different page attributes.
+- Generate code for test harness in validation-test.php. This test harness must test each validation function in validation.php without adding, changing or deleting database records. 
+It should clearly display PASS or FAIL for each test. Here are the 5 tests: Valid Gift Card data, Blank Card Name, Altered or invalid Card Type, Zero or negative Card Value and Invalid Points Required.
 
-One example of AI suggestion that was changed was the output returned from the second promp.
-Even though it provided the code that listed the required information, edits had to be made to add the button and ensure it did what it was supposed to once clicked. Changes to the text generated were also made and adding the hyperling that would allow clicking the giftcard image to direct users to the Card Details page.
+- Move all validation from card-add.php and card-update.php to validation.php. 
+Ensure data submitted from card-add.php and card-update.php are handled correctly and sent to validation.php to be checked before it is pushed to the database. 
+The current validation looks good but also include a check to ensure card name is within a limit of 100 characters.
+
+- Using the PDO created, edit card-details.php to show the details in the database of the selected card. Use a GET query parameter such as card-details.php?card_id=12 for example. Display the selected Gift Card in a read only format. Include the required Gift Card attributes.
+
+- Edit card-add.php to use PDOs create to add new card records to the database. Ensure that the card type field is a dropdown that allows users to delect from either E-Gift Card or Physical Card. Include controls for the required Gift Card attributes. Do not include an automatically generated Card ID as an editable input. The page must:
+
+Use POST for form submission.
+Validate all submitted values on the server.
+Display helpful error messages when validation fails.
+Insert the Gift Card with a prepared statement when validation succeeds.
+Redirect or return the user to the Gift Card List page after successful insertion.
+
+
+AI definitely helped support the work because it was able to answer questions asked about how changes would affect the displayed outputs. It was also able to quickly generate needed code once prompted correctly. 
+
+AI definitely need human oversight. One suggestion that was revised was generated code for server side validation. After assessing the code AI had to be prompted again to clean up the code and use individual funtions for validating each form field. It was able to successfully do this with guidance. 
+
+The final code and database was verified using the Validation test harness, Use case traceability and Test report. Completing these tasks helped with ensuring that generated code abided by business rules and acted in the expected fashion. 

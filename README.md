@@ -1,6 +1,12 @@
-# Use Case Traceability
+## Use Case Traceability
 
-
+| Use Case | PHP page or pages | Database table | Test Evidence |
+|---|---|---|---|
+| View a List of Gift Cards | card-list.php | giftcard | After logging in a list of giftcards is presented. The same list is also presented when the Gift Card List link in the nav bar is clicked |
+| View details of one Gift Card | card-details.php | giftcard | After clicking on a card from the list you are able to see details specific to the selected card |
+| Add a Gift Card | card-add.php | giftcard | Submitted valid gift card data and confirmed the new record appears on the gift card list |
+| Update a Gift Card | card-update.php | giftcard | After submitting valid gift card data in update the page displayed a confirmation along with the changes made as requested in Part 4 |
+| Delete a Gift Card | card-delete.php | giftcard | After clicking the delete button a confirmation request is presented. After confirming the desire to delete the Gift Card is successfully removed from the list of Gift Cards |
 
 # Try Out Development Containers: PHP
 
