@@ -43,6 +43,12 @@ require_once __DIR__ . '/includes/nav.php';
                 </button>
             </div>
         <?php endif; ?>
+        <?php if (hasRole('customer', 'admin')): ?>
+            <form action="redeem.php" method="get" class="gift-card-actions">
+                <input type="hidden" name="card_id" value="<?= (int) $giftCard['card_id'] ?>">
+                <button type="submit">Redeem Gift Card</button>
+            </form>
+        <?php endif; ?>
 
         <dl class="gift-card-details-list">
             <dt class="visually-hidden">Gift card image</dt>
