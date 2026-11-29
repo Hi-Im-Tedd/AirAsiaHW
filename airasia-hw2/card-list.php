@@ -1,4 +1,7 @@
 <?php
+require_once __DIR__ . '/includes/authorization.php';
+requireAnyRole(['customer', 'admin']);
+
 require_once __DIR__ . '/includes/db.php';
 $giftCards = getGiftCards($pdo);
 
@@ -9,7 +12,10 @@ require_once __DIR__ . '/includes/nav.php';
     <h1>GIFT CARDS</h1>
 
     <main class="gift-card-list">
-        <button type="button" onclick="window.location.href='card-add.php'">Add New Card</button>
+        <?php if (hasRole('admin')): ?>
+            <button type="button" onclick="window.location.href='card-add.php'">Add New Card</button>
+            <button type="button" onclick="window.location.href='cust-add.php'">Add New Customer</button>
+        <?php endif; ?>
 
         <?php if ($giftCards === []): ?>
             <p>No gift cards are available.</p>

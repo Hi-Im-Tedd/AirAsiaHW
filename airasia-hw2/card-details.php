@@ -1,4 +1,7 @@
 <?php
+require_once __DIR__ . '/includes/authorization.php';
+requireAnyRole(['customer', 'admin']);
+
 require_once __DIR__ . '/includes/db.php';
 
 $cardId = filter_input(INPUT_GET, 'card_id', FILTER_VALIDATE_INT, [
@@ -28,16 +31,18 @@ require_once __DIR__ . '/includes/nav.php';
         <p>No gift card was found with that ID.</p>
     <?php else: ?>
         <?php $cardName = (string) $giftCard['card_name']; ?>
-        <div class="gift-card-actions">
-            <button type="button"
-                    onclick="window.location.href='card-update.php?card_id=<?= (int) $giftCard['card_id'] ?>'">
-                Update Gift Card
-            </button>
-            <button type="button"
-                    onclick="window.location.href='card-delete.php?card_id=<?= (int) $giftCard['card_id'] ?>'">
-                Delete Gift Card
-            </button>
-        </div>
+        <?php if (hasRole('admin')): ?>
+            <div class="gift-card-actions">
+                <button type="button"
+                        onclick="window.location.href='card-update.php?card_id=<?= (int) $giftCard['card_id'] ?>'">
+                    Update Gift Card
+                </button>
+                <button type="button"
+                        onclick="window.location.href='card-delete.php?card_id=<?= (int) $giftCard['card_id'] ?>'">
+                    Delete Gift Card
+                </button>
+            </div>
+        <?php endif; ?>
 
         <dl class="gift-card-details-list">
             <dt class="visually-hidden">Gift card image</dt>

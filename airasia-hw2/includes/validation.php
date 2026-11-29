@@ -123,6 +123,9 @@ function submitGiftCard(PDO $pdo, string $form, ?int $cardId, array $values): vo
 }
 
 if (isset($_SERVER['SCRIPT_FILENAME']) && realpath($_SERVER['SCRIPT_FILENAME']) === __FILE__) {
+    require_once __DIR__ . '/authorization.php';
+    requireRole('admin', '../login.php');
+
     require_once __DIR__ . '/db.php';
 
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {

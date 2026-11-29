@@ -87,3 +87,84 @@ function deleteGiftCard(PDO $pdo, int $cardId): bool
 
     return $statement->rowCount() > 0;
 }
+
+function customerUsernameExists(PDO $pdo, string $username): bool
+{
+    $statement = $pdo->prepare(
+        'SELECT 1
+         FROM user
+         WHERE username = :username
+         LIMIT 1'
+    );
+    $statement->execute(['username' => $username]);
+
+    return $statement->fetchColumn() !== false;
+}
+
+function createCustomer(
+    PDO $pdo,
+    string $username,
+    string $password,
+    string $firstName,
+    string $lastName
+): int {
+    $passwordHash = password_hash($password, PASSWORD_DEFAULT);
+    if ($passwordHash === false) {
+        throw new RuntimeException('Unable to hash the customer password.');
+    }
+
+    $pdo->beginTransaction();
+
+    try {
+        $userStatement = $pdo->prepare(
+            'INSERT INTO user (username, password, first_name, last_name, role)
+             VALUES (:username, :password, :first_name, :last_name, :role)'
+        );
+        $userStatement->execute([
+            'username' => $username,
+            'password' => $passwordHash,
+            'first_name' => $firstName,
+            'last_name' => $lastName,
+            'role' => 'Customer',
+        ]);
+        $userId = (int) $pdo->lastInsertId();
+
+        $accountStatement = $pdo->prepare(
+            'INSERT INTO account (user_id, account_type, points_balance)
+             VALUES (:user_id, :account_type, :points_balance)'
+        );
+        $accountStatement->execute([
+            'user_id' => $userId,
+            'account_type' => 'Customer',
+            'points_balance' => 0,
+        ]);
+
+        $pdo->commit();
+        return $userId;
+    } catch (Throwable $exception) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+
+        throw $exception;
+    }
+}
+
+function getCustomerProfile(PDO $pdo, int $userId): array
+{
+    $statement = $pdo->prepare(
+        'SELECT u.user_id, u.username, u.first_name, u.last_name,
+                a.account_id, a.account_type, a.points_balance
+         FROM user AS u
+         LEFT JOIN account AS a ON a.user_id = u.user_id
+         WHERE u.user_id = :user_id
+           AND LOWER(u.role) = :role
+         ORDER BY a.account_id'
+    );
+    $statement->execute([
+        'user_id' => $userId,
+        'role' => 'customer',
+    ]);
+
+    return $statement->fetchAll();
+}

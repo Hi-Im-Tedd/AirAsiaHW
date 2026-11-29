@@ -1,4 +1,7 @@
 <?php
+require_once __DIR__ . '/includes/authorization.php';
+requireRole('admin');
+
 require_once __DIR__ . '/includes/db.php';
 
 $cardId = filter_input(INPUT_GET, 'card_id', FILTER_VALIDATE_INT, [
