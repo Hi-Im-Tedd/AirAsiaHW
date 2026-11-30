@@ -7,6 +7,11 @@
 | Add a Gift Card | card-add.php | giftcard | Submitted valid gift card data and confirmed the new record appears on the gift card list |
 | Update a Gift Card | card-update.php | giftcard | After submitting valid gift card data in update the page displayed a confirmation along with the changes made as requested in Part 4 |
 | Delete a Gift Card | card-delete.php | giftcard | After clicking the delete button a confirmation request is presented. After confirming the desire to delete the Gift Card is successfully removed from the list of Gift Cards |
+| Log in to the system | login.php, authenticate.php | user | Successful login with the required Admin and Customer accounts |
+| Log out of the system | logout.php | Session only | User is returned to the Login page and cannot reopen a protected page |
+| Add a new customer | cust-add.php | user, account | New customer can be created with a hashed password |
+| View customer profile and points | customer-profile.php | user, account | Customer sees only their own account information |
+| Redeem a Gift Card | redeem.php, process-redemption.php | account, giftcard, redemption | Successful redemption inserts a record and reduces points |
 
 # Try Out Development Containers: PHP
 

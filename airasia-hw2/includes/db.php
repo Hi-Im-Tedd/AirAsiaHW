@@ -169,6 +169,21 @@ function getCustomerProfile(PDO $pdo, int $userId): array
     return $statement->fetchAll();
 }
 
+function getCustomerRedemptions(PDO $pdo, int $userId): array
+{
+    $statement = $pdo->prepare(
+        'SELECT g.card_name, r.date, r.points_redeemed
+         FROM redemption AS r
+         INNER JOIN account AS a ON a.account_id = r.account_id
+         INNER JOIN giftcard AS g ON g.card_id = r.card_id
+         WHERE a.user_id = :user_id
+         ORDER BY r.date DESC, r.redeem_id DESC'
+    );
+    $statement->execute(['user_id' => $userId]);
+
+    return $statement->fetchAll();
+}
+
 function redeemGiftCard(PDO $pdo, int $userId, int $cardId): array
 {
     $pdo->beginTransaction();

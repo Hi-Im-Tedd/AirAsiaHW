@@ -10,4 +10,11 @@
 | T06 | Delete Gift Card | Clicking the Delete Gift Card button on the Gift Card Details page | A confirmation request will be presented before a card can be deleted. Once confirmed the card will be removed from the database and therefore removed from the listing | Expected result obtained | PASS |
 | T07 | Invalid or altered input handling | Attempting to enter .3434335533432 for the card value of a Gift Card | Error message appears and input is not accepted | Expecte result was obtained | PASS |
 | T08 | Invalid Gift Card identifier handling | Tried to enter a name longer than the require limit when updating a giftcard | Field will not access values above the maximum character limit | Expected result obtained | PASS |
-
+| T09 | Admin Login | Logged in with username bsmith and password mysecret | Admin can log in with bsmith and mysecret | Expected result obtained | PASS |
+| T10 | Customer Login | Logged in with username pjones and password acrobat | Customer can log in with pjones and acrobat | Expected result obtained | PASS |
+| T11 | Invalid Login | Attempting to login with incorrect username/password | Login fails safely with an incorrect username and password | Expected result was obtained | PASS |
+| T12 | Unauthenticated page access | Attempting to access the Add Customer page without logging in | A user who is not logged in is redirected to login.php | Expected result was obtained | PASS |
+| T13 | Customer attempts Admin page access | Logged in as pjones and attempted to access the Add Customer page | The Customer is denied access to an Admin only page | Expected result was obtained | PASS |
+| T14 | Add Customer | Used Admin account to create a new customer account | Admin creates a new customer and the sotred password is hashed | Expected result obtained | PASS | 
+| T15 | Successful redemption | Used the admin account bsmith to redeem a giftcard | A redemption record is created and the Customer's points decreased by the required amount | Expected result obtained | PASS |
+| T16 | Insufficient point redemption | Used newly created customer account with 0 points to do a redemption | No redemption record is created and the Customer's points do not change | Expected result was obtained | PASS |

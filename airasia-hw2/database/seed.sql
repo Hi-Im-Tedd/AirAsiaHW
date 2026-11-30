@@ -10,7 +10,7 @@ VALUES
 (1, 'pjones', '$2y$10$TekpgN5nuyiVlNWTGUeFE.H8aUD3GgTzDoPtMbc/AE7HJcpYSLuxO', 'Paul', 'Jones', 'Customer'),
 (2, 'bsmith', '$2y$10$AnT8r0Y4AgxJCeS9YCWR4uWfQjBvdYgXb4fm363c.gYzOioeVXGxe', 'Bob', 'Smith', 'Admin'),
 (3, 'admin3', '$2y$10$PjZZu0uhcK9yHGF7o7ZgXOmJtqy9XOtJCVkTUKDZArki1Xp9WxFeC', 'Legacy', 'Admin', 'Admin'),
-(4, 'customer4', '$2y$10$gfTmTcR1PrR6AV9fa4QrJ.EcGfF5M3XTSF1r/LDs00jdtXoKAI6Y.', 'Legacy', 'Customer', 'Customer'),
+(4, 'customer4', '$2y$10$1cyrEgvOsmVYW5FW8XZdB.sqVYZjizv4iR379.vL2MM8tDsLsZW6a', 'Legacy', 'Customer', 'Customer'),
 (5, 'customer5', '$2y$10$auUVhbOKKGZPYpCXfJiq8OzZ.3TLmWQqMWDek541.NN.KNkRFLiVO', 'Legacy', 'Customer', 'Customer');
 
 INSERT OR IGNORE INTO account (

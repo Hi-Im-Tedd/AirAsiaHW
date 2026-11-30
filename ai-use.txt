@@ -27,3 +27,39 @@ AI definitely helped support the work because it was able to answer questions as
 AI definitely need human oversight. One suggestion that was revised was generated code for server side validation. After assessing the code AI had to be prompted again to clean up the code and use individual funtions for validating each form field. It was able to successfully do this with guidance. 
 
 The final code and database was verified using the Validation test harness, Use case traceability and Test report. Completing these tasks helped with ensuring that generated code abided by business rules and acted in the expected fashion. 
+
+
+
+AirAsia HW 4 AI Use
+
+The AI tool used for this assignment was the Copilot AI that is built in the GitHub. It uses GPT-6 Luna.
+
+Prompts used
+
+- Edit customer-profile.php to also show redemption information for the user. Must display the name of the giftcard redeemed. 
+If the user has no giftcards display a message that says No giftcards available. Redemption information retrieved from the data based must use PDOs. The necessary PDOs can be added to the db.php if any new PDOs are necessary.
+
+- Generate code to expand upon the current project and implement role based authorization. The system has two roles, admin and customer. Create reusable role checking code in includes/authorization.php. The attached requirements document is the authority for specifying role permissions. A Customer must be denied access when manually entering the URL of an Admin only page. Hiding an Admin link in the navigation is helpful, but it is not sufficient authorization.
+The navigation should display only the links appropriate for the logged-in role.
+
+- Generate code for cust-add.php. This page must be accessible to admin users only. The form must collect customer data required by the requirements document and also a username and password.
+The page must:
+
+1. Validate submitted values on the server.
+2. Confirm that the username is not already in use.
+3. Hash the password using password_hash().
+4. Insert the new customer into the required USER table using a prepared statement.
+5. Create or connect the required ACCOUNT record if required by the database design.
+6. Display a confirmation or redirect the Admin Giftcard List after successful creation.
+   Do not display or store a customer’s plain text password after it is submitted.
+   All databse operations must be carried out using PDOs. Edit db.php to include functions for customer user management using PDOs that will be called when an admin creates a new customer account .
+
+Also edit customer-profile.php. This page must be accessible to Customer users only.
+The page should display the logged-in customer’s relevant account information in a read only format, including the current available reward points. Use the relationships defined in the requirements document to identify the correct customer and account.
+A Customer must not be able to change a URL parameter to view another customer’s profile or point balance.
+
+AI greatly helped support the work for this project. It was able to generate code and suggest ways to update code while ahering to business roles and documents provided as guidelines. It was also able to answer questions about workflows that could be validated by checking the code.
+
+One AI suggestion that was rejected was the option of allowing the Administrator to view the profile information for all customers. 
+
+Authentication, authorization and redemption behavior was verified by completing the addtional tests.
